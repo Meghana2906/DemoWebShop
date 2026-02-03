@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.3.2'
+
+
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+ext {
+    serenityVersion = '4.3.2'
+}
+
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation "io.github.bonigarcia:webdrivermanager:6.1.0"
+
+    implementation group: 'org.seleniumhq.selenium', name: 'selenium-java', version: '4.38.0'
+    testImplementation group: 'org.testng', name: 'testng', version: '7.10.2'
+
+    testImplementation "net.serenity-bdd:serenity-core:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-junit:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-cucumber:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-rest-assured:$serenityVersion"
+    implementation "net.serenity-bdd:serenity-report-resources:4.2.30"
+
+
+    testImplementation 'net.serenity-bdd:serenity-core:3.9.8'
+    testImplementation 'net.serenity-bdd:serenity-junit:3.9.8'
+    testImplementation 'net.serenity-bdd:serenity-cucumber:3.9.8'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.11.0'
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+
+
+    implementation "org.apache.poi:poi-ooxml:5.2.5"
+    testImplementation "org.assertj:assertj-core:3.27.3"
+}
+
+tasks.register("uiTest", Test) {
+    systemProperty "cucumber.filter.tags", "@uiTest"
+    useJUnit()
+}
+
+tasks.named('test') {
+    useJUnit()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+    finalizedBy(tasks.named('aggregate'))
+}

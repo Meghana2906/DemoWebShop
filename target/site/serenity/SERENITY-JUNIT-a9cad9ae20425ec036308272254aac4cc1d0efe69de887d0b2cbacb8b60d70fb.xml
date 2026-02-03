@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Click on Place Order and complete the order process" skipped="0" tests="2" time="38.26" timestamp="2026-01-21 01:24:10"><testcase name="Place an order for the items in the cart"/><testcase name="Login, add book to cart, apply coupon code and validate"/></testsuite>
